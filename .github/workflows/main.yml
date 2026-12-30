@@ -56,7 +56,7 @@ jobs:
           fi
 
       - name: Install Dependencies
-        run: apt install make ldid
+        run: sudo apt-get update && sudo apt-get install -y make ldid
 
       - name: Set PATH environment variables
         run: |
