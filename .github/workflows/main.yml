@@ -56,7 +56,11 @@ jobs:
           fi
 
       - name: Install Dependencies
-        run: sudo apt-get update && sudo apt-get install -y make ldid
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make g++ libplist-dev libssl-dev pkg-config git ca-certificates
+          git clone --quiet --depth=1 --branch master https://github.com/ProcursusTeam/ldid.git /tmp/ldid
+          sudo make -C /tmp/ldid install PREFIX=/usr/local
 
       - name: Set PATH environment variables
         run: |
